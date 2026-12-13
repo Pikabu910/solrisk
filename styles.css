@@ -1,0 +1,61 @@
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2b3442;
+  --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --green:#3fb950;
+  --red:#f85149; --amber:#d29922; --radius:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)}
+.topbar{background:#010409;border-bottom:1px solid var(--line);padding:18px 0 14px}
+.topbar-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+h1{margin:0;font-size:24px}
+h1 .tag{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
+.sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+.api-status{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:6px 12px;background:var(--panel)}
+.api-status .ok{color:var(--green)} .api-status .bad{color:var(--red)}
+main{padding:20px 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:20px}
+.card h2{margin:0 0 6px;font-size:18px}
+.card h3{margin:18px 0 8px;font-size:15px}
+.hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+.attr{color:var(--muted);font-size:12px;margin:10px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input[type=text],input[type=number],select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 12px;font-size:14px;min-width:0}
+#walletInput{flex:1;min-width:280px}
+#searchInput{flex:1;min-width:220px}
+#tradeQty{width:150px}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 16px;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
+.btn.buy{background:#238636;border-color:#238636;color:#fff}
+.btn.sell{background:#da3633;border-color:#da3633;color:#fff}
+.btn.danger{color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.status{font-size:13px;color:var(--muted);margin:6px 0}
+.status.err{color:var(--red)}
+.hidden{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px}
+.stat .label{display:block;font-size:12px;color:var(--muted)}
+.stat .value{font-size:19px;font-weight:700}
+.up{color:var(--green)} .down{color:var(--red)}
+.alloc{display:flex;height:18px;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:6px 0}
+.alloc div{height:100%}
+.verdict{font-size:14px;background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px;padding:12px;margin:10px 0 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right}
+.muted{color:var(--muted)}
+.star{cursor:pointer;background:none;border:none;font-size:16px;color:var(--muted);padding:2px 6px}
+.star.on{color:var(--amber)}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:600}
+.pill.low{background:#122b1a;color:var(--green)}
+.pill.mod{background:#2e2407;color:var(--amber)}
+.pill.high{background:#3a1414;color:var(--red)}
+.cash{margin-left:auto;font-size:14px}
+.foot{color:var(--muted);font-size:12px;padding:8px 16px 28px}
+code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:12px}
+@media (max-width:640px){ h1{font-size:20px} .cash{margin-left:0} }

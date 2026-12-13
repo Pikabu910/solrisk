@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolRisk — Solana Portfolio Risk Desk</title>
+<meta name="description" content="Solana portfolio risk dashboard. Live prices by CoinGecko, on-chain balances from Solana mainnet, paper trading simulator. No real funds.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div>
+      <h1>SolRisk <span class="tag">Solana Portfolio Risk Desk</span></h1>
+      <p class="sub">Live prices by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> &middot; Balances from Solana mainnet &middot; <strong>Paper trading only — no real funds, no real transactions</strong></p>
+    </div>
+    <div class="api-status" id="apiStatus">CoinGecko: — &middot; Solana RPC: —</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ WALLET ANALYZER ============ -->
+  <section class="card" id="portfolio">
+    <h2>1 &middot; Wallet risk analysis</h2>
+    <p class="hint">Paste any Solana wallet address. Balances are read on-chain (public data); prices come from the CoinGecko API. Nothing is stored or sent anywhere except the public CoinGecko and Solana RPC endpoints.</p>
+    <div class="row">
+      <input id="walletInput" type="text" spellcheck="false" placeholder="Solana wallet address, e.g. 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVZRdeM" aria-label="Solana wallet address">
+      <button id="analyzeBtn" class="btn primary">Analyze wallet</button>
+      <button id="sampleBtn" class="btn">Load sample portfolio</button>
+    </div>
+    <p class="status" id="walletStatus">No wallet analyzed yet.</p>
+
+    <div id="riskPanel" class="hidden">
+      <div class="stats">
+        <div class="stat"><span class="label">Total value</span><span class="value" id="statValue">$—</span></div>
+        <div class="stat"><span class="label">24h P&amp;L (est.)</span><span class="value" id="statPnl">$—</span></div>
+        <div class="stat"><span class="label">Risk score</span><span class="value" id="statRisk">—</span></div>
+        <div class="stat"><span class="label">Concentration (HHI)</span><span class="value" id="statHhi">—</span></div>
+        <div class="stat"><span class="label">Top holding</span><span class="value" id="statTop">—</span></div>
+        <div class="stat"><span class="label">Stablecoin share</span><span class="value" id="statStable">—</span></div>
+      </div>
+      <div class="alloc" id="allocBar" title="Portfolio allocation"></div>
+      <p class="verdict" id="riskVerdict"></p>
+    </div>
+
+    <div class="table-wrap">
+      <table id="holdingsTable">
+        <thead><tr><th>Token</th><th>Balance</th><th>Price (USD)</th><th>24h</th><th>Value (USD)</th><th>Share</th></tr></thead>
+        <tbody><tr><td colspan="6" class="muted">Analyze a wallet or load the sample portfolio to see holdings.</td></tr></tbody>
+      </table>
+    </div>
+    <p class="attr">Price data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>. Token balances from Solana mainnet RPC.</p>
+  </section>
+
+  <!-- ============ MARKET ============ -->
+  <section class="card" id="market">
+    <h2>2 &middot; Solana market — top tokens by market cap</h2>
+    <p class="hint">Live market data from the CoinGecko API (<code>/coins/markets</code>, category <code>solana-ecosystem</code>). Click a token to paper-trade it, or star it to add it to your watchlist.</p>
+    <div class="row">
+      <input id="searchInput" type="text" spellcheck="false" placeholder="Search a token on CoinGecko, e.g. jupiter" aria-label="Search token">
+      <button id="searchBtn" class="btn">Search</button>
+      <button id="refreshMarketBtn" class="btn">Refresh market</button>
+    </div>
+    <p class="status" id="searchStatus"></p>
+    <div class="table-wrap">
+      <table id="marketTable">
+        <thead><tr><th>#</th><th>Token</th><th>Price (USD)</th><th>24h</th><th>7d</th><th>Market cap</th><th>Volume 24h</th><th></th></tr></thead>
+        <tbody><tr><td colspan="8" class="muted">Loading market data…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="attr">Market data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>.</p>
+
+    <h3>Watchlist</h3>
+    <div class="table-wrap">
+      <table id="watchTable">
+        <thead><tr><th>Token</th><th>Price (USD)</th><th>24h</th><th>7d</th><th></th></tr></thead>
+        <tbody><tr><td colspan="5" class="muted">Watchlist is empty. Star tokens from the market table.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ PAPER TRADING ============ -->
+  <section class="card" id="paper">
+    <h2>3 &middot; Paper trading simulator</h2>
+    <p class="hint">Simulate buys and sells at live CoinGecko prices. Virtual cash starts at $10,000. <strong>No real money, no real transactions, no wallet connection.</strong> Positions are stored only in your browser (localStorage).</p>
+    <div class="row">
+      <select id="tradeCoin" aria-label="Token to trade"></select>
+      <input id="tradeQty" type="number" min="0" step="any" placeholder="Quantity" aria-label="Quantity">
+      <button id="buyBtn" class="btn buy">Buy (paper)</button>
+      <button id="sellBtn" class="btn sell">Sell (paper)</button>
+      <span class="cash">Virtual cash: <strong id="cashValue">$10,000.00</strong></span>
+      <button id="resetPaperBtn" class="btn danger">Reset simulator</button>
+    </div>
+    <p class="status" id="tradeStatus"></p>
+    <div class="table-wrap">
+      <table id="paperTable">
+        <thead><tr><th>Token</th><th>Qty</th><th>Avg entry (USD)</th><th>Current (USD)</th><th>Value (USD)</th><th>Unrealized P&amp;L</th><th></th></tr></thead>
+        <tbody><tr><td colspan="7" class="muted">No paper positions yet.</td></tr></tbody>
+      </table>
+    </div>
+    <p class="attr">Execution prices by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>.</p>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p><strong>SolRisk</strong> — built for the CoinGecko Long Tail Hackathon (track: Trading &amp; Financial Markets), Solana. Price and market data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>. On-chain balances via the public Solana mainnet RPC. This tool is for education and risk illustration only — not financial advice. Paper trading uses virtual cash only.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Never commit a real API key. The app reads its key from config.js
+# (window.SOLRISK_CONFIG.COINGECKO_API_KEY) — keep that slot empty in git.
+.env
+*.local
