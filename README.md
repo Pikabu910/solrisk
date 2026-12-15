@@ -6,7 +6,8 @@ on-chain from Solana mainnet, prices from the CoinGecko API — plus a Solana
 market board and a paper-trading simulator. No wallet connection, no real
 funds, no real transactions.
 
-Live demo: serve this folder with any static server (see below).
+Live demo: https://raw.githack.com/Pikabu910/solrisk/main/index.html
+(or serve this folder with any static server — see below).
 
 ## Setup
 
@@ -70,13 +71,13 @@ shown ("Price data by CoinGecko", with a link).
 
 ## Screenshots
 
-![Wallet risk analysis with sample portfolio](screenshots/shot1-sample-risk.png)
+![Wallet risk analysis with sample portfolio](https://images.bulkpublish.com/original/1797321791415-385da9fdb6592e54.png)
 
-![Top Solana tokens market board](screenshots/shot3-market.png)
+![Top Solana tokens market board](https://images.bulkpublish.com/original/1797321892447-bdf57a5f0a6f394f.png)
 
-![Paper trading simulator](screenshots/shot4-paper-trading.png)
+![Paper trading simulator](https://images.bulkpublish.com/original/1797321915887-94cc62d6a021fbcc.png)
 
-Full page: `screenshots/shot2-full-page.png` (captured with headless Chrome
+Full page: [shot2-full-page.png](https://images.bulkpublish.com/original/1797321937951-fb0e5b95ee969a9a.png) (captured with headless Chrome
 against the live app, live CoinGecko prices).
 
 ## Demo video
